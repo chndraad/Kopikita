@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Kopi Kita</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <style>
+    .bg-gradient-danger {
+      background-image: url('<?php echo base_url('assets/img/background.jpg'); ?>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Style for the input focus and hover */
+    .form-control-user:focus, .form-control-user:hover {
+      border-color: #D2B48C;  
+      box-shadow: 0 0 5px #D2B48C;  
+    }
+
+    /* For the eye icon in the password field */
+    .input-group-text {
+      cursor: pointer;
+    }
+  </style>
+  <script>
+    function togglePassword() {
+      var passwordField = document.getElementById("exampleInputPassword");
+      var eyeIcon = document.getElementById("eyeIcon");
+
+      if (passwordField.type === "password") {
+        passwordField.type = "text";
+        eyeIcon.classList.remove('fa-eye-slash');
+        eyeIcon.classList.add('fa-eye');
+      } else {
+        passwordField.type = "password";
+        eyeIcon.classList.remove('fa-eye');
+        eyeIcon.classList.add('fa-eye-slash');
+      }
+    }
+  </script>
+</head>
+<body class="bg-gradient-danger">
+  <div class="container">
+    <!-- Outer Row -->
+    <div class="row justify-content-center">
+      <div class="col-xl-5 col-lg-12 col-md-9">
+        <div class="card o-hidden border-0 shadow-lg my-5">
+          <div class="card-body p-0">
+            <!-- Nested Row within Card Body -->
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="p-5">
+                  <div class="text-center">
+                    <h1 class="h4 text-gray-900 mb-4">Login Kopi Kita</h1>
+                  </div>
+                  <?php echo $this->session->flashdata('pesan') ?>
+                  <form method="post" action="<?php echo base_url('auth/login') ?>" class="user">
+                    <div class="form-group">
+                      <input type="text" class="form-control form-control-user" id="exampleInputEmail" aria-describedby="emailHelp" placeholder="Masukkan Username Anda" name="username">
+                      <?php echo form_error('username', '<div class="text-danger small ml-3">','</div>'); ?>
+                    </div>
+                    <div class="form-group">
+                      <div class="input-group">
+                        <input type="password" class="form-control form-control-user" id="exampleInputPassword" placeholder="Masukkan Password Anda" name="password">
+                        <div class="input-group-append">
+                          <span class="input-group-text">
+                            <i class="fa fa-eye-slash" id="eyeIcon" onclick="togglePassword()"></i>
+                          </span>
+                        </div>
+                      </div>
+                      <?php echo form_error('password', '<div class="text-danger small ml-3">','</div>'); ?>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-danger btn-user btn-block">Login</button>
+                    
+                  </form>
+                  <hr>
+                  <div class="text-center">
+                    <a class="small" href="<?php echo base_url('registrasi/index') ?>" style="color: red;">Belum Punya Akun? Daftar Member!</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Informasi Tentang Perusahaan -->
+        <div class="card o-hidden border-0 shadow-lg my-5">
+          <div class="card-body p-0">
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="p-5">
+                  <div class="text-center">
+                    <h5 class="h5 text-gray-900 mb-4">Tentang Kopi Kita</h5>
+                    <p>Kopi Kita adalah perusahaan yang bergerak di bidang kopi dan makanan. Kami menyediakan berbagai macam produk berkualitas tinggi untuk memenuhi kebutuhan Anda.</p>
+                    <div class="row">
+                      <div class="col-4">
+                        <img src="<?php echo base_url('assets/img/produk1.jpg'); ?>" class="img-fluid" alt="Product 1">
+                      </div>
+                      <div class="col-4">
+                        <img src="<?php echo base_url('assets/img/produk2.jpg'); ?>" class="img-fluid" alt="Product 2">
+                      </div>
+                      <div class="col-4">
+                        <img src="<?php echo base_url('assets/img/produk3.jpg'); ?>" class="img-fluid" alt="Product 3">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>
